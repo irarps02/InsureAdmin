@@ -1,4 +1,6 @@
-# Insurance Policy and Claims Administration System
+# InsureAdmin
+
+Insurance Policy and Claims Administration System
 
 An internal web application for insurance operations teams to maintain **customers, insurance products,
 policies, claims and claim-document metadata**. It replaces spreadsheet-based tracking of policy validity,
