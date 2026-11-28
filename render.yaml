@@ -1,0 +1,22 @@
+# Render Blueprint - deploys the Spring Boot API as a free Docker web service.
+# Render dashboard -> New -> Blueprint -> select this repository.
+# You will be asked for the values marked "sync: false" (never commit secrets).
+services:
+  - type: web
+    name: insurance-admin-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_URL          # e.g. jdbc:mysql://<host>:4000/insurance_db?sslMode=VERIFY_IDENTITY&enabledTLSProtocols=TLSv1.2,TLSv1.3
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://*.vercel.app,http://localhost:4200
+      - key: SEED_DATA
+        value: "true"

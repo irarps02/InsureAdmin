@@ -1,0 +1,50 @@
+# =====================================================================
+#  Insurance Policy and Claims Administration System - requirements
+# =====================================================================
+#
+#  IMPORTANT: This project is Java (Spring Boot) + TypeScript (Angular).
+#  Those ecosystems do NOT install packages from requirements.txt
+#  (that file format is for Python's pip). Their dependency lists are:
+#
+#     backend/pom.xml          -> Java libraries, installed by Maven
+#     frontend/package.json    -> Angular libraries, installed by npm
+#
+#  To install EVERYTHING with one command, run the setup script that
+#  sits next to this file:
+#
+#     Windows (Command Prompt / PowerShell):   setup.bat
+#     macOS / Linux / Git Bash:                ./setup.sh
+#
+#  The script checks the prerequisites below, downloads all backend
+#  dependencies and builds the API (mvn package), then installs all
+#  frontend dependencies (npm install).
+#
+# ---------------------------------------------------------------------
+#  1. Software you must install yourself (once per PC)
+# ---------------------------------------------------------------------
+#  Java JDK ............ 17 or 21 (LTS)      https://adoptium.net
+#  Apache Maven ........ 3.9+                https://maven.apache.org/download.cgi
+#  Node.js ............. 22.22+ or 24 LTS    https://nodejs.org   (includes npm)
+#  MySQL Server ........ 8.0 / 8.4           https://dev.mysql.com/downloads/installer/
+#                        (or Docker Desktop + `docker compose up -d`)
+#  Optional: MySQL Workbench, Postman, Git, VS Code
+#
+# ---------------------------------------------------------------------
+#  2. Backend libraries (installed automatically by Maven from pom.xml)
+# ---------------------------------------------------------------------
+#  org.springframework.boot:spring-boot-starter-parent      3.5.7
+#  org.springframework.boot:spring-boot-starter-web         (managed by Boot)
+#  org.springframework.boot:spring-boot-starter-data-jpa    (managed by Boot)
+#  org.springframework.boot:spring-boot-starter-validation  (managed by Boot)
+#  com.mysql:mysql-connector-j                              (managed by Boot)
+#  org.springframework.boot:spring-boot-devtools            (managed by Boot, dev only)
+#
+# ---------------------------------------------------------------------
+#  3. Frontend libraries (installed automatically by npm from package.json)
+# ---------------------------------------------------------------------
+#  @angular/core, common, compiler, forms, router, platform-browser  ^22.3.0
+#  @angular/cli, @angular/build, @angular/compiler-cli               ^22.3.0
+#  bootstrap                                                         ^5.3
+#  bootstrap-icons                                                   ^1.13
+#  rxjs ~7.8, tslib ^2.3, typescript ~6.0
+# =====================================================================

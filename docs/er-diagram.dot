@@ -1,0 +1,65 @@
+digraph ER {
+  graph [rankdir=LR, splines=spline, nodesep=0.6, ranksep=1.1, fontname="Helvetica", bgcolor="white", pad=0.3,
+         label="Insurance Policy and Claims Administration System - ER Diagram\n(PK = primary key, FK = foreign key, UK = unique, ? = optional/NULL)", labelloc=t, fontsize=16];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#1f4e79", arrowsize=0.9];
+
+  customers [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1f4e79" colspan="2"><font color="white"><b>customers</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">customer_id BIGINT</td></tr>
+    <tr><td align="left">UK</td><td align="left">customer_code VARCHAR(20)</td></tr>
+    <tr><td></td><td align="left">full_name VARCHAR(100)</td></tr>
+    <tr><td></td><td align="left">date_of_birth DATE</td></tr>
+    <tr><td></td><td align="left">phone VARCHAR(15)</td></tr>
+    <tr><td align="left">UK</td><td align="left">email VARCHAR(100)</td></tr>
+    <tr><td></td><td align="left">address VARCHAR(255) ?</td></tr></table>>];
+
+  insurance_products [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#1f4e79" colspan="2"><font color="white"><b>insurance_products</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">product_id BIGINT</td></tr>
+    <tr><td align="left">UK</td><td align="left">product_code VARCHAR(20)</td></tr>
+    <tr><td></td><td align="left">product_name VARCHAR(100)</td></tr>
+    <tr><td></td><td align="left">insurance_type VARCHAR(20)</td></tr>
+    <tr><td></td><td align="left">description VARCHAR(500) ?</td></tr>
+    <tr><td></td><td align="left">base_premium DECIMAL(12,2)</td></tr>
+    <tr><td></td><td align="left">active BIT(1)</td></tr></table>>];
+
+  policies [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#2e7d32" colspan="2"><font color="white"><b>policies</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">policy_id BIGINT</td></tr>
+    <tr><td align="left">UK</td><td align="left">policy_number VARCHAR(30)</td></tr>
+    <tr><td align="left"><b>FK</b></td><td align="left">customer_id BIGINT</td></tr>
+    <tr><td align="left"><b>FK</b></td><td align="left">product_id BIGINT</td></tr>
+    <tr><td></td><td align="left">start_date DATE</td></tr>
+    <tr><td></td><td align="left">end_date DATE</td></tr>
+    <tr><td></td><td align="left">premium_amount DECIMAL(12,2)</td></tr>
+    <tr><td></td><td align="left">sum_insured DECIMAL(14,2)</td></tr>
+    <tr><td></td><td align="left">policy_status VARCHAR(20)</td></tr></table>>];
+
+  claims [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#e65100" colspan="2"><font color="white"><b>claims</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">claim_id BIGINT</td></tr>
+    <tr><td align="left">UK</td><td align="left">claim_number VARCHAR(30)</td></tr>
+    <tr><td align="left"><b>FK</b></td><td align="left">policy_id BIGINT</td></tr>
+    <tr><td></td><td align="left">incident_date DATE</td></tr>
+    <tr><td></td><td align="left">claim_date DATE</td></tr>
+    <tr><td></td><td align="left">claimed_amount DECIMAL(14,2)</td></tr>
+    <tr><td></td><td align="left">approved_amount DECIMAL(14,2) ?</td></tr>
+    <tr><td></td><td align="left">claim_status VARCHAR(20)</td></tr>
+    <tr><td></td><td align="left">remarks VARCHAR(500) ?</td></tr></table>>];
+
+  claim_documents [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+    <tr><td bgcolor="#6a1b9a" colspan="2"><font color="white"><b>claim_documents</b></font></td></tr>
+    <tr><td align="left"><b>PK</b></td><td align="left">document_id BIGINT</td></tr>
+    <tr><td align="left"><b>FK</b></td><td align="left">claim_id BIGINT</td></tr>
+    <tr><td></td><td align="left">document_type VARCHAR(30)</td></tr>
+    <tr><td></td><td align="left">document_reference VARCHAR(100)</td></tr>
+    <tr><td></td><td align="left">received_date DATE ?</td></tr>
+    <tr><td></td><td align="left">verification_status VARCHAR(20)</td></tr>
+    <tr><td></td><td align="left">remarks VARCHAR(500) ?</td></tr></table>>];
+
+  customers -> policies           [label="1 holds 0..N", arrowhead=crowodot, arrowtail=teetee, dir=both];
+  insurance_products -> policies  [label="1 used by 0..N", arrowhead=crowodot, arrowtail=teetee, dir=both];
+  policies -> claims              [label="1 has 0..N", arrowhead=crowodot, arrowtail=teetee, dir=both];
+  claims -> claim_documents       [label="1 has 0..N", arrowhead=crowodot, arrowtail=teetee, dir=both];
+}
